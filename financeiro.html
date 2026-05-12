@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Damiana Paula • Controle Financeiro</title>
+    <!-- Google Fonts + Font Awesome 6 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #e9eff7 0%, #dfe6f0 100%);
+            padding: 1.5rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(0px);
+            border-radius: 2rem;
+            box-shadow: 0 25px 45px -12px rgba(0,0,0,0.25);
+            padding: 1.8rem;
+            transition: all 0.2s ease;
+        }
+
+        /* header personalizado */
+        .header-damiana {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e2edf7;
+            padding-bottom: 1rem;
+        }
+        .title-section h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(120deg, #1F3A5F, #2C5F8A);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+        }
+        .title-section p {
+            color: #5e6f8d;
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+            font-weight: 500;
+        }
+        .btn-limpar {
+            background: #fff2f0;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            color: #c0392b;
+            transition: 0.2s;
+            cursor: pointer;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        .btn-limpar i { margin-right: 8px; }
+        .btn-limpar:hover {
+            background: #fde0dc;
+            transform: scale(0.97);
+        }
+
+        /* dashboard cards */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        .card {
+            border-radius: 1.5rem;
+            padding: 1.3rem 1.5rem;
+            color: white;
+            transition: transform 0.2s, box-shadow 0.2s;
+            backdrop-filter: blur(2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+        .card:hover { transform: translateY(-3px); }
+        .card-pendente {
+            background: linear-gradient(145deg, #e75a4c, #d14536);
+            box-shadow: 0 10px 20px -5px rgba(215, 67, 51, 0.4);
+        }
+        .card-pago {
+            background: linear-gradient(145deg, #2c9c6e, #21835a);
+            box-shadow: 0 10px 20px -5px rgba(33, 131, 90, 0.4);
+        }
+        .card h3 {
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .card p {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-top: 10px;
+            word-break: break-word;
+        }
+
+        /* formulário elegante */
+        .form-container {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(44, 95, 138, 0.15);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+        .form-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            align-items: end;
+        }
+        .input-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .input-field label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #2c5f8a;
+        }
+        .input-field input {
+            border: 1px solid #cfdfed;
+            padding: 12px 14px;
+            border-radius: 1rem;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            background: white;
+            font-family: 'Inter', monospace;
+        }
+        .input-field input:focus {
+            outline: none;
+            border-color: #2c5f8a;
+            box-shadow: 0 0 0 3px rgba(44,95,138,0.2);
+        }
+        button#add-btn {
+            background: #1F3A5F;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 1rem;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        button#add-btn:hover {
+            background: #11233b;
+            transform: scale(0.98);
+        }
+
+        /* grupos / contas */
+        .grupo-conta {
+            background: white;
+            border-radius: 1.5rem;
+            margin-bottom: 1.2rem;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+            border: 1px solid #eef3fc;
+            overflow: hidden;
+        }
+        .grupo-header {
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            background: #ffffff;
+            transition: background 0.2s;
+        }
+        .grupo-header:hover {
+            background: #fafdff;
+        }
+        .grupo-info {
+            flex: 1;
+        }
+        .grupo-titulo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #1e2f41;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .badge-progresso {
+            font-size: 0.7rem;
+            background: #ecf9f0;
+            color: #1f6e43;
+            padding: 4px 8px;
+            border-radius: 40px;
+            font-weight: 600;
+        }
+        .grupo-resumo {
+            font-size: 0.8rem;
+            color: #5d7184;
+            margin-top: 6px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: baseline;
+        }
+        .barra-progresso {
+            margin-top: 8px;
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 280px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background: #27ae60;
+            height: 100%;
+            width: 0%;
+            border-radius: 8px;
+            transition: width 0.3s ease;
+        }
+        .grupo-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .btn-icon {
+            background: transparent;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 40px;
+            transition: 0.2s;
+            color: #5f7f9e;
+        }
+        .btn-icon:hover {
+            background: #eef2f8;
+            color: #e74c3c;
+        }
+        .btn-edit-group {
+            color: #2c5f8a;
+        }
+        .btn-edit-group:hover {
+            background: #e9f0f5;
+            color: #1a4463;
+        }
+
+        /* lista de parcelas */
+        .parcelas-lista {
+            display: none;
+            padding: 0.5rem 1rem 1rem 1rem;
+            background: #fbfdff;
+            border-top: 1px solid #ecf3f9;
+        }
+        .parcelas-lista.active {
+            display: block;
+        }
+        .item-parcela {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.9rem 0.5rem;
+            border-bottom: 1px solid #eef2f8;
+            gap: 10px;
+        }
+        .item-parcela:last-child {
+            border-bottom: none;
+        }
+        .info-parcela {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            flex-wrap: wrap;
+            flex: 2;
+        }
+        .parcela-num {
+            font-weight: 600;
+            background: #eef3fc;
+            padding: 4px 12px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+        }
+        .parcela-data {
+            font-size: 0.85rem;
+            color: #3e5a76;
+        }
+        .parcela-valor {
+            font-weight: 700;
+            color: #1e2f41;
+            font-size: 1rem;
+        }
+        .pago-status .parcela-valor {
+            text-decoration: line-through;
+            color: #8ba0b5;
+        }
+        .acoes-parcela {
+            display: flex;
+            gap: 8px;
+        }
+        .btn-mini {
+            background: white;
+            border: 1px solid #dce5ef;
+            padding: 6px 10px;
+            border-radius: 36px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-check-parcela {
+            background: #e9f9f0;
+            border-color: #b8e0cc;
+            color: #1e6f42;
+        }
+        .btn-check-parcela:hover {
+            background: #c1e6d3;
+        }
+        .btn-edit-valor {
+            background: #fff3e0;
+            border-color: #ffe0b5;
+            color: #c47d2e;
+        }
+        .btn-excluir-parcela {
+            background: #ffeae8;
+            border-color: #ffcec9;
+            color: #bc4e3f;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #7c8ea0;
+        }
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.7rem;
+            color: #7b8ba3;
+            border-top: 1px solid #e2edf7;
+            padding-top: 1.2rem;
+        }
+        @media (max-width: 680px) {
+            body { padding: 0.8rem; }
+            .container { padding: 1rem; }
+            .grupo-header { flex-wrap: wrap; gap: 10px; }
+            .info-parcela { flex-direction: column; align-items: flex-start; gap: 5px; }
+            .acoes-parcela { margin-left: auto; }
+            .card p { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-damiana">
+        <div class="title-section">
+            <h1><i class="fas fa-wallet" style="color:#2c5f8a;"></i> Damiana Paula · Controle Financeiro</h1>
+            <p><i class="fas fa-calendar-alt"></i> Organize boletos e parcelas com inteligência</p>
+        </div>
+        <button class="btn-limpar" id="clearAllBtn"><i class="fas fa-trash-alt"></i> Limpar todos os dados</button>
+    </div>
+
+    <div class="dashboard">
+        <div class="card card-pendente">
+            <h3><i class="fas fa-clock"></i> Total em Aberto</h3>
+            <p id="total-pendente">R$ 0,00</p>
+        </div>
+        <div class="card card-pago">
+            <h3><i class="fas fa-check-circle"></i> Total Pago</h3>
+            <p id="total-pago">R$ 0,00</p>
+        </div>
+    </div>
+
+    <div class="form-container">
+        <div class="form-group">
+            <div class="input-field"><label><i class="fas fa-tag"></i> Descrição</label><input type="text" id="nome" placeholder="Ex: Financiamento, Curso, IPTU"></div>
+            <div class="input-field"><label><i class="fas fa-dollar-sign"></i> Valor total (R$)</label><input type="number" id="valorTotal" step="0.01" placeholder="0,00"></div>
+            <div class="input-field"><label><i class="fas fa-calendar-plus"></i> Vencimento inicial</label><input type="date" id="ini"></div>
+            <div class="input-field"><label><i class="fas fa-calendar-check"></i> Vencimento final</label><input type="date" id="fim"></div>
+            <button id="add-btn"><i class="fas fa-layer-group"></i> Gerar parcelas</button>
+        </div>
+        <small style="display:block; margin-top: 12px; color:#517e9e;"><i class="fas fa-info-circle"></i> Parcelas geradas automaticamente entre as datas (mês a mês). Valores ajustados na última parcela.</small>
+    </div>
+
+    <div id="lista-grupos"></div>
+    <footer><i class="fas fa-heart" style="color:#d9897a;"></i> Organize suas finanças com sabedoria – Damiana Paula</footer>
+</div>
+
+<script>
+    // =========================== BASE DE DADOS ===========================
+    let db = JSON.parse(localStorage.getItem('contas_v8')) || {};
+
+    // =========================== FUNÇÕES AUXILIARES ===========================
+    function formatar(valor) {
+        return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function salvar() {
+        localStorage.setItem('contas_v8', JSON.stringify(db));
+        render();
+    }
+
+    // gerar grupo de parcelas
+    function gerarContas() {
+        const nome = document.getElementById('nome').value.trim();
+        const total = parseFloat(document.getElementById('valorTotal').value);
+        const dIni = document.getElementById('ini').value;
+        const dFim = document.getElementById('fim').value;
+
+        if (!nome) return alert("❌ Digite uma descrição para a conta.");
+        if (isNaN(total) || total <= 0) return alert("❌ Informe um valor total válido (maior que zero).");
+        if (!dIni || !dFim) return alert("📅 Preencha as datas de início e fim.");
+
+        let dataInicio = new Date(dIni + 'T12:00:00');
+        let dataFim = new Date(dFim + 'T12:00:00');
+        if (dataInicio > dataFim) return alert("⚠️ Data inicial não pode ser maior que a data final.");
+
+        let meses = (dataFim.getFullYear() - dataInicio.getFullYear()) * 12 + (dataFim.getMonth() - dataInicio.getMonth()) + 1;
+        if (meses <= 0) return alert("⚠️ O período deve conter pelo menos 1 mês.");
+        if (meses > 120) return alert("⚠️ Limite de 120 meses por grupo.");
+
+        let valorBase = Math.floor((total / meses) * 100) / 100;
+        let sobra = parseFloat((total - (valorBase * meses)).toFixed(2));
+
+        let parcelas = [];
+        for (let i = 0; i < meses; i++) {
+            let dataVenc = new Date(dataInicio);
+            dataVenc.setMonth(dataInicio.getMonth() + i);
+            let valorParcela = (i === meses - 1) ? +(valorBase + sobra).toFixed(2) : valorBase;
+            parcelas.push({
+                id: crypto.randomUUID ? crypto.randomUUID() : Math.random().toString(36).substring(2, 10),
+                num: i + 1,
+                data: dataVenc.toISOString().split('T')[0],
+                valor: valorParcela,
+                paga: false
+            });
+        }
+
+        const groupId = Date.now().toString();
+        db[groupId] = { nome, parcelas };
+        salvar();
+
+        // limpar campos
+        document.getElementById('nome').value = '';
+        document.getElementById('valorTotal').value = '';
+        document.getElementById('ini').value = '';
+        document.getElementById('fim').value = '';
+    }
+
+    // editar nome do grupo
+    function editarNomeGrupo(groupId) {
+        let grupo = db[groupId];
+        if (!grupo) return;
+        let novoNome = prompt("✏️ Editar nome do grupo:", grupo.nome);
+        if (novoNome && novoNome.trim() !== "") {
+            grupo.nome = novoNome.trim();
+            salvar();
+        }
+    }
+
+    // toggle pagar / desmarcar parcela
+    function togglePaga(groupId, parcelaId) {
+        let grupo = db[groupId];
+        if (!grupo) return;
+        let parcela = grupo.parcelas.find(p => p.id === parcelaId);
+        if (parcela) {
+            parcela.paga = !parcela.paga;
+            salvar();
+        }
+    }
+
+    // editar valor individual da parcela
+    function editarValorParcela(groupId, parcelaId) {
+        let grupo = db[groupId];
+        let parcela = grupo.parcelas.find(p => p.id === parcelaId);
+        if (!parcela) return;
+        let novoValor = prompt(`💸 Alterar valor da ${parcela.num}ª parcela (R$):`, parcela.valor.toFixed(2));
+        if (novoValor !== null && !isNaN(parseFloat(novoValor)) && parseFloat(novoValor) >= 0) {
+            parcela.valor = parseFloat(parseFloat(novoValor).toFixed(2));
+            salvar();
+        } else if (novoValor !== null) alert("Por favor, insira um valor numérico válido.");
+    }
+
+    // excluir parcela individual
+    function excluirParcela(groupId, parcelaId) {
+        let grupo = db[groupId];
+        if (!grupo) return;
+        if (grupo.parcelas.length === 1) {
+            if (confirm("⚠️ Esta é a única parcela do grupo. Excluí-la excluirá todo o grupo. Deseja continuar?")) {
+                delete db[groupId];
+                salvar();
+            }
+            return;
+        }
+        grupo.parcelas = grupo.parcelas.filter(p => p.id !== parcelaId);
+        // reorder parcelas (atualizar numeração)
+        grupo.parcelas.forEach((p, idx) => { p.num = idx + 1; });
+        salvar();
+    }
+
+    // excluir grupo completo
+    function excluirGrupo(groupId) {
+        if (confirm("🗑️ Deseja realmente excluir este grupo de contas permanentemente?")) {
+            delete db[groupId];
+            salvar();
+        }
+    }
+
+    // adicionar nova parcela avulsa no grupo (útil para ajustes)
+    function adicionarParcelaAvulsa(groupId) {
+        let grupo = db[groupId];
+        if (!grupo) return;
+        let valorAvulso = prompt("➕ Adicionar parcela extra - Digite o valor (R$):");
+        if (valorAvulso === null) return;
+        let v = parseFloat(valorAvulso);
+        if (isNaN(v) || v <= 0) return alert("Valor inválido.");
+        let dataAvulsa = prompt("Data de vencimento (AAAA-MM-DD):");
+        if (!dataAvulsa || !/^\d{4}-\d{2}-\d{2}$/.test(dataAvulsa)) return alert("Data inválida. Use formato AAAA-MM-DD.");
+        let novaId = crypto.randomUUID ? crypto.randomUUID() : Date.now() + Math.random().toString(36);
+        let novoNum = grupo.parcelas.length + 1;
+        grupo.parcelas.push({
+            id: novaId,
+            num: novoNum,
+            data: dataAvulsa,
+            valor: v,
+            paga: false
+        });
+        salvar();
+    }
+
+    // marcar/desmarcar todas do grupo
+    function toggleTodasParcelasGrupo(groupId, status) {
+        let grupo = db[groupId];
+        if (!grupo) return;
+        grupo.parcelas.forEach(p => { p.paga = status; });
+        salvar();
+    }
+
+    // limpar todos os dados
+    function limparTudo() {
+        if (confirm("⚠️ ATENÇÃO: Isso apagará TODOS os grupos e parcelas. Não há desfazer. Prosseguir?")) {
+            db = {};
+            salvar();
+        }
+    }
+
+    // =========================== RENDERIZAÇÃO COMPLETA ===========================
+    function render() {
+        const container = document.getElementById('lista-grupos');
+        if (!container) return;
+        container.innerHTML = '';
+        let totalPendenteGeral = 0;
+        let totalPagoGeral = 0;
+
+        // converter objeto para array e ordenar por data de criação? somente exibição
+        const gruposArray = Object.entries(db);
+        if (gruposArray.length === 0) {
+            container.innerHTML = `<div class="empty-state"><i class="fas fa-file-invoice" style="font-size: 3rem; opacity: 0.5;"></i><p style="margin-top: 12px;">Nenhuma conta cadastrada.<br>Use o formulário acima para gerar parcelas.</p></div>`;
+            document.getElementById('total-pendente').innerText = formatar(0);
+            document.getElementById('total-pago').innerText = formatar(0);
+            return;
+        }
+
+        for (let [gid, grupo] of gruposArray) {
+            let parcelas = grupo.parcelas;
+            let somaPaga = 0, somaPendente = 0;
+            parcelas.forEach(p => {
+                if (p.paga) somaPaga += p.valor;
+                else somaPendente += p.valor;
+            });
+            totalPendenteGeral += somaPendente;
+            totalPagoGeral += somaPaga;
+            let totalGrupo = somaPaga + somaPendente;
+            let percentualPago = totalGrupo > 0 ? (somaPaga / totalGrupo) * 100 : 0;
+
+            // montar html das parcelas
+            let parcelasHtml = '';
+            parcelas.forEach(p => {
+                const dataFormat = p.data.split('-').reverse().join('/');
+                const isPago = p.paga;
+                parcelasHtml += `
+                    <div class="item-parcela ${isPago ? 'pago-status' : ''}">
+                        <div class="info-parcela">
+                            <span class="parcela-num"><i class="far fa-calendar-alt"></i> ${p.num}ª parcela</span>
+                            <span class="parcela-data"><i class="far fa-calendar-check"></i> ${dataFormat}</span>
+                            <span class="parcela-valor">${formatar(p.valor)}</span>
+                        </div>
+                        <div class="acoes-parcela">
+                            <button class="btn-mini btn-check-parcela" onclick="togglePaga('${gid}', '${p.id}')" title="${isPago ? 'Desmarcar pagamento' : 'Marcar como paga'}">
+                                <i class="fas ${isPago ? 'fa-undo-alt' : 'fa-check'}"></i> ${isPago ? 'Desfazer' : 'Pagar'}
+                            </button>
+                            <button class="btn-mini btn-edit-valor" onclick="editarValorParcela('${gid}', '${p.id}')" title="Editar valor"><i class="fas fa-edit"></i> Valor</button>
+                            <button class="btn-mini btn-excluir-parcela" onclick="excluirParcela('${gid}', '${p.id}')" title="Excluir parcela"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // botões extras grupo
+            const grupoIdSanitized = gid.replace(/'/g, "\\'");
+            container.innerHTML += `
+                <div class="grupo-conta">
+                    <div class="grupo-header" onclick="document.getElementById('detalhe-${gid}').classList.toggle('active')">
+                        <div class="grupo-info">
+                            <div class="grupo-titulo">
+                                <i class="fas fa-folder-open" style="color:#2c5f8a;"></i> ${escapeHtml(grupo.nome)}
+                                <span class="badge-progresso"><i class="fas fa-chart-line"></i> ${percentualPago.toFixed(0)}% quitado</span>
+                            </div>
+                            <div class="grupo-resumo">
+                                <span><i class="fas fa-credit-card"></i> Restam: ${formatar(somaPendente)}</span>
+                                <span><i class="fas fa-check-double"></i> Pago: ${formatar(somaPaga)}</span>
+                                <span><i class="fas fa-coins"></i> Total: ${formatar(totalGrupo)}</span>
+                                <div class="barra-progresso">
+                                    <div class="progress-fill" style="width: ${percentualPago}%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grupo-actions" onclick="event.stopPropagation()">
+                            <button class="btn-icon btn-edit-group" onclick="editarNomeGrupo('${gid}')" title="Editar nome"><i class="fas fa-pen"></i></button>
+                            <button class="btn-icon" onclick="adicionarParcelaAvulsa('${gid}')" title="Adicionar parcela extra"><i class="fas fa-plus-circle"></i></button>
+                            <button class="btn-icon" onclick="toggleTodasParcelasGrupo('${gid}', true)" title="Marcar todas como pagas"><i class="fas fa-check-double"></i></button>
+                            <button class="btn-icon" onclick="toggleTodasParcelasGrupo('${gid}', false)" title="Desmarcar todas"><i class="fas fa-undo"></i></button>
+                            <button class="btn-icon" onclick="excluirGrupo('${gid}')" title="Excluir grupo" style="color:#bc6f5e;"><i class="fas fa-trash-alt"></i></button>
+                        </div>
+                    </div>
+                    <div class="parcelas-lista" id="detalhe-${gid}">
+                        ${parcelasHtml}
+                    </div>
+                </div>
+            `;
+        }
+        document.getElementById('total-pendente').innerText = formatar(totalPendenteGeral);
+        document.getElementById('total-pago').innerText = formatar(totalPagoGeral);
+    }
+
+    // escape simples para evitar xss
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    // =========================== EVENTOS GLOBAIS E INICIALIZAÇÃO ===========================
+    window.gerarContas = gerarContas;
+    window.togglePaga = togglePaga;
+    window.editarValorParcela = editarValorParcela;
+    window.excluirParcela = excluirParcela;
+    window.excluirGrupo = excluirGrupo;
+    window.editarNomeGrupo = editarNomeGrupo;
+    window.adicionarParcelaAvulsa = adicionarParcelaAvulsa;
+    window.toggleTodasParcelasGrupo = toggleTodasParcelasGrupo;
+    window.limparTudo = limparTudo;
+
+    document.addEventListener('DOMContentLoaded', () => {
+        render();
+        const addBtn = document.getElementById('add-btn');
+        if (addBtn) addBtn.onclick = (e) => { e.preventDefault(); gerarContas(); };
+        const clearBtn = document.getElementById('clearAllBtn');
+        if (clearBtn) clearBtn.onclick = () => limparTudo();
+    });
+</script>
+</body>
+</html>
